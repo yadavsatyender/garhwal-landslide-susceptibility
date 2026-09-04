@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: >-
+  If you use this code or data, please cite the associated publication
+  (see "preferred-citation" below). You may additionally cite this
+  repository directly for the specific code/data version used.
+type: software
+title: "Garhwal Himalaya Landslide Susceptibility Assessment: Code and Data"
+abstract: >-
+  Code and data supporting a sub-district-level landslide susceptibility
+  assessment for the Garhwal Himalaya (58 sub-districts, Uttarakhand, India)
+  using an AHP-based multi-criteria decision-making framework in QGIS,
+  validated against a historical landslide inventory via ROC-AUC and
+  Frequency Ratio analysis.
+authors:
+  - family-names: "Yadav"
+    given-names: "Satyender"
+    orcid: "https://orcid.org/0009-0008-9498-3699"
+    affiliation: >-
+      Department of Soil and Water Conservation Engineering, G.B. Pant
+      University of Agriculture and Technology, Pantnagar, Uttarakhand, India
+  - family-names: "Kumar"
+    given-names: "Pankaj"
+    affiliation: >-
+      Department of Soil and Water Conservation Engineering, G.B. Pant
+      University of Agriculture and Technology, Pantnagar, Uttarakhand, India
+  - family-names: "Islam"
+    given-names: "Md Sariful"
+    affiliation: "Media Lab, Massachusetts Institute of Technology, Cambridge, MA, USA"
+repository-code: "https://github.com/Satyenderyadav17/garhwal-landslide-susceptibility"
+license: MIT
+date-released: "2026-09-04"
+keywords:
+  - landslide susceptibility
+  - Analytical Hierarchy Process
+  - multi-criteria decision making
+  - GIS
+  - Garhwal Himalaya
+  - natural hazards
+  - disaster risk reduction
+preferred-citation:
+  type: article
+  title: >-
+    Integrated Multi-Criteria Decision-Making Analysis for Sub-District Scale
+    Landslide Susceptibility Zonation in the Garhwal Himalaya
+  authors:
+    - family-names: "Yadav"
+      given-names: "Satyender"
+      orcid: "https://orcid.org/0009-0008-9498-3699"
+    - family-names: "Kumar"
+      given-names: "Pankaj"
+    - family-names: "Islam"
+      given-names: "Md Sariful"
+  journal: "Earth Systems and Environment"
+  doi: "10.1007/s41748-026-01263-8"
+  url: "https://doi.org/10.1007/s41748-026-01263-8"
+  year: 2026
+  publisher:
+    name: "Springer Nature Switzerland AG"

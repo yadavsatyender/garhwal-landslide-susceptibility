@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: >-
-  If you use this code or data, please cite the associated publication
+  If you use this code or workflow, please cite the associated publication
   (see "preferred-citation" below). You may additionally cite this
   repository directly for the specific code/data version used.
 type: software
-title: "Garhwal Himalaya Landslide Susceptibility Assessment: Code and Data"
+title: "Garhwal Himalaya Landslide Susceptibility Assessment: Code and Workflow"
 abstract: >-
-  Code and data supporting a sub-district-level landslide susceptibility
+  Code and documented workflow supporting a sub-district-level landslide susceptibility
   assessment for the Garhwal Himalaya (58 sub-districts, Uttarakhand, India)
   using an AHP-based multi-criteria decision-making framework in QGIS,
   validated against a historical landslide inventory via ROC-AUC and
@@ -26,7 +26,7 @@ authors:
   - family-names: "Islam"
     given-names: "Md Sariful"
     affiliation: "Media Lab, Massachusetts Institute of Technology, Cambridge, MA, USA"
-repository-code: "https://github.com/Satyenderyadav17/garhwal-landslide-susceptibility"
+repository-code: "https://github.com/yadavsatyender/garhwal-landslide-susceptibility"
 license: MIT
 date-released: "2026-09-04"
 keywords:

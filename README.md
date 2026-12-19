@@ -1,6 +1,6 @@
 # Garhwal Himalaya Landslide Susceptibility Assessment
 
-Code and data compendium for:
+Code and documented workflow for:
 
 > Yadav, S., Kumar, P., & Islam, M. S. (2026). Integrated Multi-Criteria
 > Decision-Making Analysis for Sub-District Scale Landslide Susceptibility
@@ -51,19 +51,10 @@ isn't. Two components were scripted:
 
 ## Repository structure
 
+What this repository contains:
+
 ```
 .
-├── qgis_project/
-│   ├── garhwal_lsi.qgz              # QGIS project file
-│   ├── models/                      # exported Graphical Modeler .model3 files, if any
-│   └── processing_history.txt       # exported Processing Toolbox log
-├── data/
-│   ├── raw/                         # source data — see Table 1 below for download links
-│   │   └── landslide_inventory/     # GSI historical landslide points, non-landslide points
-│   └── processed/
-│       ├── reclassified_layers/     # 9 reclassified rasters + class-break tables
-│       └── lsi/
-│           └── LSI_Garhwal_final.tif
 ├── ahp/
 │   └── derive_ahp_weights.py        # AHP eigenvector weights + consistency ratio
 ├── validation/
@@ -71,15 +62,26 @@ isn't. Two components were scripted:
 │   ├── roc_auc_validation.py        # Fig. 5 — ROC curve / AUC
 │   ├── class_based_validation.py    # Table 7 — Frequency Ratio / density
 │   └── requirements.txt
-├── results/
-│   ├── figures/                     # Fig. 1-5 equivalents
-│   └── tables/                      # Tables 1, 2, 3, 5, 6, 7
+├── data/
+│   └── raw/
+│       └── README.md                # where to obtain each source layer, and its terms
 ├── docs/
 │   └── methods_reproducibility.md   # step-by-step QGIS recipe
 ├── LICENSE
 ├── CITATION.cff
 └── README.md
 ```
+
+Not included: the QGIS project, the processed rasters (the nine reclassified
+layers and the final LSI raster `LSI_Garhwal_final.tif`), the GSI landslide
+inventory and the result tables. Several inputs cannot be redistributed (see
+`data/raw/README.md`). The validation scripts expect these files at the paths
+shown under "Reproducing the results", so you need to rebuild the LSI raster
+with the QGIS recipe and obtain the inventory before running them.
+
+Checked on 19 December 2026: `ahp/derive_ahp_weights.py` reproduces the
+published weights (slope 0.197, monsoon rainfall 0.174, geology 0.163;
+consistency ratio 0.009).
 
 ## Data sources
 
@@ -102,19 +104,26 @@ for access instructions and licensing notes per source.
 
 ## Reproducing the results
 
-1. **QGIS stage** (data prep through zonal statistics): follow
-   `docs/methods_reproducibility.md`, or open `qgis_project/garhwal_lsi.qgz`
-   directly.
-2. **AHP weights**:
+1. **AHP weights** (runs as it is; needs only NumPy):
    ```bash
    python ahp/derive_ahp_weights.py
    ```
-3. **Validation**:
+2. **QGIS stage** (data preparation through zonal statistics): follow
+   `docs/methods_reproducibility.md` to rebuild the LSI raster.
+3. **Validation** (needs the LSI raster from step 2 and the landslide
+   inventory, which are not included):
    ```bash
    pip install -r validation/requirements.txt
-   python validation/roc_auc_validation.py
-   python validation/class_based_validation.py
+   python validation/roc_auc_validation.py \
+     --raster data/processed/lsi/LSI_Garhwal_final.tif \
+     --landslides data/raw/landslide_inventory/landslides.geojson \
+     --non-landslides data/raw/landslide_inventory/non_landslides.geojson
+   python validation/class_based_validation.py \
+     --raster data/processed/lsi/LSI_Garhwal_final.tif \
+     --landslides data/raw/landslide_inventory/landslides.geojson
    ```
+   The paths above are the scripts' defaults; pass your own if your files
+   live elsewhere. Output folders are created automatically.
 
 ## Data availability
 

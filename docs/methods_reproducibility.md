@@ -38,8 +38,8 @@ exact class breaks in **Table 2** of the paper (slope, elevation, aspect, geolog
 erosion, monsoon rainfall, proximity to roads, proximity to rivers).
 
 - QGIS tool: `Raster → Raster Analysis → Reclassify by Table`
-- The reclassification table for each layer is stored in `data/processed/reclassified_layers/`
-  as both the output raster and a CSV of the class-break table used (see Table 2).
+- The class breaks for each layer are listed in Table 2 of the paper. The reclassified rasters
+  are not included in this repository.
 
 ## Step 4 — AHP pairwise comparison and weight derivation
 
@@ -48,8 +48,9 @@ Saaty's (1980) 1–9 scale. Weights were derived via the normalized principal ei
 consistency was checked via CR = CI / RI (Eq. 2–3), yielding CR = 0.01 (well under the 0.10
 threshold).
 
-- This step was done in **[spreadsheet / AHP calculator tool — fill in which]**.
-- The full matrix, eigenvector calculation, and CR check are in `ahp/ahp_pairwise_matrix.xlsx`.
+- The original calculation was done outside this repository. `ahp/derive_ahp_weights.py`
+  reproduces it from the published matrix: the full matrix, the eigenvector calculation and
+  the CR check.
 - Final weights: see **Table 5** of the paper (slope 0.197, monsoon rainfall 0.174, geology
   0.163, proximity to roads 0.132, LULC 0.093, proximity to rivers 0.086, soil erosion 0.070,
   elevation 0.055, aspect 0.030).
@@ -65,13 +66,14 @@ LSI = (0.197 * slope_reclass) + (0.174 * rainfall_reclass) + (0.163 * geology_re
 ```
 
 - QGIS tool: `Raster → Raster Calculator`
-- Output: continuous LSI raster, stored in `data/processed/lsi/`
+- Output: continuous LSI raster (not included; the validation scripts expect it at
+  `data/processed/lsi/LSI_Garhwal_final.tif`)
 
 ## Step 6 — Classification into susceptibility zones
 
 The continuous LSI raster was classified into 5 categories using **Jenks Natural Breaks**.
 
-- QGIS tool: layer Properties → Symmetry → Graduated → Jenks (Natural Breaks), then
+- QGIS tool: layer Properties → Symbology → Graduated → Jenks (Natural Breaks), then
   `Raster → Reclassify by Table` using the resulting breaks to produce a discrete raster.
 
 ## Step 7 — Zonal aggregation to sub-district scale
@@ -79,7 +81,7 @@ The continuous LSI raster was classified into 5 categories using **Jenks Natural
 - QGIS tool: `Processing → Zonal Statistics`, using the sub-district boundary vector layer and
   the continuous LSI raster, computing **mean** (primary) and **90th percentile** (P90,
   sensitivity check) per polygon.
-- Output table: `results/tables/subdistrict_lsi_zonal_stats.csv`
+- Output: a table of mean and P90 LSI per sub-district (not included)
 
 ## Step 8 — Validation (ROC-AUC and Frequency Ratio)
 
@@ -87,7 +89,7 @@ The continuous LSI raster was classified into 5 categories using **Jenks Natural
   pseudo-absence points generated via constrained random sampling outside a 500 m buffer of
   each landslide (Section 2.3.4).
 - ROC curve / AUC (Fig. 5) and class-based Frequency Ratio (Eq. 5–6, Table 7) were computed in
-  **[tool used — Excel / R / Python / QGIS plugin — fill in which]**.
+  Python, originally run in Google Colab; the scripts are in `validation/`.
 - Result: AUC = 0.768 (fair performance, per Hosmer et al. thresholds).
 
 ## Step 9 — Sensitivity analysis
@@ -100,6 +102,5 @@ held constant, to test rank stability (Section 2.3.5, Section 3.4).
 
 **Note for anyone reproducing this:** since Steps 1–7 were performed manually through the QGIS
 GUI rather than scripted, exact reproduction depends on carefully matching the class-break
-tables (Table 2) and weights (Table 5) above. The `qgis_project/` folder's exported Processing
-history log (if available) and any `.model3` Graphical Modeler files provide the closest thing
-to an exact, re-runnable record of the GUI operations performed.
+tables (Table 2) and weights (Table 5) above. The QGIS project and Processing history are not
+included in this repository.
